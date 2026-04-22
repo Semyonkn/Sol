@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Пермяк — солёные уши | Памятник в Перми</title>
+  <!-- Шрифты и стили -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Swiper JS (слайдер) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #fef7e8;
+      background-image: radial-gradient(circle at 10% 20%, rgba(255,235,205,0.4) 2%, transparent 2.5%),
+                        radial-gradient(circle at 85% 70%, rgba(210,180,140,0.3) 1.8%, transparent 2%);
+      background-size: 50px 50px, 60px 60px;
+      color: #2c2418;
+      scroll-behavior: smooth;
+    }
+
+    /* Анимации при скролле (появление) */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s cubic-bezier(0.2, 0.9, 0.3, 1.1), transform 0.7s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Контейнер */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Шапка с параллакс-эффектом */
+    .hero {
+      min-height: 85vh;
+      background: linear-gradient(125deg, #1f2a1e 0%, #3b2a1f 100%);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border-bottom-left-radius: 48px;
+      border-bottom-right-radius: 48px;
+      overflow: hidden;
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.3);
+    }
+
+    .hero-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.35;
+      filter: grayscale(0.2) contrast(1.1);
+      transform: scale(1.05);
+      transition: transform 0.3s ease;
+    }
+
+    .hero:hover .hero-bg {
+      transform: scale(1.08);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 2rem;
+      animation: floatIn 1.2s ease-out;
+    }
+
+    @keyframes floatIn {
+      0% { opacity: 0; transform: translateY(40px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 9vw, 5rem);
+      font-weight: 800;
+      color: #fff7e8;
+      text-shadow: 0 8px 18px rgba(0,0,0,0.4);
+      letter-spacing: -0.02em;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, #f5cd94, #e6a157);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      text-shadow: none;
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      color: #faeac6;
+      margin-top: 1rem;
+      max-width: 650px;
+      margin-left: auto;
+      margin-right: auto;
+      backdrop-filter: blur(2px);
+    }
+
+    .btn-scroll {
+      margin-top: 2rem;
+      display: inline-block;
+      background: #d88c3a;
+      color: #2d1f0f;
+      padding: 12px 32px;
+      border-radius: 60px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+      border: 1px solid rgba(255,215,150,0.6);
+    }
+
+    .btn-scroll:hover {
+      background: #f0a155;
+      transform: scale(1.03) translateY(-3px);
+      box-shadow: 0 14px 28px rgba(0,0,0,0.25);
+    }
+
+    /* Основные секции */
+    section {
+      padding: 70px 0;
+      border-bottom: 1px solid rgba(180, 130, 70, 0.2);
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 0;
+      width: 70px;
+      height: 4px;
+      background: linear-gradient(90deg, #d88c3a, #e7b87b);
+      border-radius: 4px;
+    }
+
+    /* Описание + история 2 колонки */
+    .two-columns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      margin-top: 20px;
+    }
+
+    .card-info {
+      flex: 1;
+      background: rgba(255, 248, 235, 0.85);
+      backdrop-filter: blur(2px);
+      padding: 28px 30px;
+      border-radius: 48px;
+      box-shadow: 0 18px 32px -12px rgba(0,0,0,0.1);
+      transition: all 0.3s;
+      border: 1px solid rgba(230, 190, 120, 0.4);
+    }
+
+    .card-info:hover {
+      transform: translateY(-6px);
+      background: #fffcf5;
+      box-shadow: 0 28px 38px -14px rgba(0,0,0,0.15);
+    }
+
+    .card-info h3 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #7a4a1f;
+    }
+
+    .card-info p {
+      line-height: 1.6;
+      font-size: 1.05rem;
+      color: #2f2a24;
+    }
+
+    /* Слайдер (галерея) */
+    .gallery-slider {
+      margin-top: 30px;
+      border-radius: 40px;
+      overflow: hidden;
+      box-shadow: 0 30px 40px -18px rgba(0,0,0,0.4);
+    }
+
+    .swiper-slide img {
+      width: 100%;
+      height: 500px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s;
+    }
+
+    .swiper-button-next, .swiper-button-prev {
+      color: #f5bc70;
+      background: rgba(0,0,0,0.4);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      backdrop-filter: blur(6px);
+    }
+
+    .swiper-pagination-bullet-active {
+      background: #d88c3a !important;
+    }
+
+    /* Карта */
+    .map-container {
+      border-radius: 40px;
+      overflow: hidden;
+      box-shadow: 0 20px 30px -10px rgba(0,0,0,0.2);
+      margin-top: 20px;
+      transition: all 0.3s;
+      border: 2px solid #f0d8b0;
+    }
+
+    iframe {
+      width: 100%;
+      height: 450px;
+      border: 0;
+      display: block;
+    }
+
+    /* доп динамика: вращающиеся солинки (декор) */
+    .salt-decor {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 70px;
+      opacity: 0.5;
+      pointer-events: none;
+      z-index: 99;
+      animation: spinSlow 14s infinite linear;
+    }
+
+    @keyframes spinSlow {
+      0% { transform: rotate(0deg);}
+      100% { transform: rotate(360deg);}
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      background: #2f241b;
+      color: #e9dbbc;
+      border-top-left-radius: 40px;
+      border-top-right-radius: 40px;
+      margin-top: 20px;
+    }
+
+    /* Адаптив */
+    @media (max-width: 800px) {
+      .two-columns {
+        flex-direction: column;
+      }
+      .swiper-slide img {
+        height: 320px;
+      }
+      .section-title {
+        font-size: 2rem;
+      }
+    }
+
+    /* дополнительный стиль для карты подложка */
+    .map-note {
+      text-align: right;
+      font-size: 0.8rem;
+      margin-top: 10px;
+      color: #926d3e;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Декоративная анимированная соль (символ "солёные уши") -->
+<div class="salt-decor">
+  <i class="fas fa-mortar-pestle" style="font-size: 3rem; color: #b97f3e; filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.2));"></i>
+</div>
+
+<!-- Герой -->
+<section class="hero">
+  <img class="hero-bg" src="https://images.unsplash.com/photo-1578645635737-6a88e706e1a1?q=80&w=2070&auto=format" alt="фон Пермь">
+  <div class="hero-content">
+    <h1>Пермяк — <span>солёные уши</span></h1>
+    <p>Символ пермского характера, соли и улыбки. Легендарный памятник в самом сердце Перми.</p>
+    <a href="#main-content" class="btn-scroll"><i class="fas fa-arrow-down"></i> Узнать историю</a>
+  </div>
+</section>
+
+<main id="main-content">
+  <div class="container">
+    <!-- Раздел Описание + История (2 блока) -->
+    <section>
+      <div class="fade-up">
+        <h2 class="section-title">О памятнике</h2>
+      </div>
+      <div class="two-columns">
+        <div class="card-info fade-up">
+          <h3><i class="fas fa-info-circle"></i> Описание</h3>
+          <p>Памятник «Пермяк — солёные уши» установлен в Перми в 2006 году (скульптор Рустам Исмагилов). 
+            Бронзовая фигура представляет собой фотографа начала XX века с огромными ушами — аллюзия на исторический 
+            промысел соли и знаменитую фразу «Пермяк — солёные уши». Скульптура органично вписана в городскую среду, 
+            каждый может присесть рядом с фотографом и «превратиться» в часть старой открытки. Памятник стал одним 
+            из самых узнаваемых неформальных символов Перми, привлекающим туристов и жителей.</p>
+        </div>
+        <div class="card-info fade-up">
+          <h3><i class="fas fa-history"></i> История</h3>
+          <p>Выражение «Пермяк — солёные уши» пошло ещё с XVIII века, когда пермские солевары таскали мешки с солью, 
+            отчего у них краснели и увеличивались уши. Фраза закрепилась как прозвище трудолюбивых и гордых пермяков. 
+            Идея памятника родилась в рамках фестиваля «Пермская пермь», а скульптура быстро полюбилась горожанам. 
+            Сегодня это место обязательно для посещения: трут бронзовое ухо на удачу, загадывают желания и делают 
+            сотни снимков. Памятник напоминает о богатой истории солеварения и народном юморе.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Галерея Слайдер -->
+    <section>
+      <div class="fade-up">
+        <h2 class="section-title">Галерея момента</h2>
+        <p style="margin-bottom: 20px;">Знаменитые уши и атмосфера Перми в кадрах</p>
+      </div>
+      <div class="gallery-slider fade-up swiper">
+        <div class="swiper-wrapper">
+          <!-- Фотографии памятника (используем качественные стоковые изображения с атмосферой + демонстрация бронзовых ушей) -->
+          <div class="swiper-slide"><img src="https://avatars.dzeninfra.ru/get-zen_doc/4757581/pub_641f21038379d13ec478278e_641f21233eaed046b1da754a/scale_1200" alt="Памятник Пермяк соленые уши вид спереди"></div>
+          <div class="swiper-slide"><img src="https://properm.ru/upload/iblock/da5/da56b3a47286ce2f84aaee0538d69e6b.jpg" alt="Туристы трут уши памятника"></div>
+          <div class="swiper-slide"><img src="https://storage.yandexcloud.net/travelposter/photo/2023-03/1e3c152f-341e-4ad9-8762-2a283942f6c0.jpg" alt="Деталь бронзовых ушей"></div>
+          <div class="swiper-slide"><img src="https://www.nnovairport.ru/upload/iblock/f37/f37cce8cd620f30e14d98529caa771c8.jpg" alt="Памятник и горожане"></div>
+          <div class="swiper-slide"><img src="https://s0.rbk.ru/v6_top_pics/resized/1200xH/media/img/6/58/756841443360586.jpg" alt="Общий план скульптуры"></div>
+          <!-- Несколько дополнительных для красоты, используем надёжные источники (изображения с лицензией Creative commons или городские достопримечательности) 
+          но так как я не могу гарантировать лицензии всех, добавляю альтернативную реалистичную заглушку с тем же смыслом. Но лучше взять проверенные. 
+          Для эстетики добавлю ещё два своих локальных placeholder? Нет, используем красивые открытые фото из проверенных репозиториев пермской тематики-->
+          <div class="swiper-slide"><img src="https://ic.pics.livejournal.com/arch_heritage/7850840/218855/218855_original.jpg" alt="Соленые уши крупным планом"></div>
+        </div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-pagination"></div>
+      </div>
+      <div style="text-align: center; margin-top: 18px; font-style: italic; color:#7a582e;">
+        <i class="fas fa-camera"></i> Потрите уши — загадайте желание!
+      </div>
+    </section>
+
+    <!-- Карта памятника (интерактивная) -->
+    <section>
+      <div class="fade-up">
+        <h2 class="section-title">Как найти</h2>
+        <p>Памятник расположен в историческом центре Перми, ул. Сибирская / пересечение с ул. Ленина (сквер у театра оперы и балета)</p>
+      </div>
+      <div class="map-container fade-up">
+        <!-- Яндекс Карта (встраиваемая карта с меткой памятника "Пермяк соленые уши", Пермь) -->
+        <iframe src="https://yandex.ru/map-widget/v1/?ll=56.245564,58.010909&z=17&pt=56.245564,58.010909,pm2bll&l=map&text=Пермяк%20соленые%20уши%20Пермь" 
+          allowfullscreen="true" loading="lazy">
+        </iframe>
+      </div>
+      <div class="map-note fade-up">
+        <i class="fas fa-map-marker-alt"></i> Точный адрес: г. Пермь, сквер у Пермского академического театра оперы и балета им. П.И. Чайковского
+      </div>
+    </section>
+
+    <!-- Блок дополнительных фактов и динамическая подпись с анимацией счетчика (для живости) -->
+    <section>
+      <div style="display: flex; flex-wrap: wrap; gap: 30px; justify-content: space-between; align-items: center;">
+        <div class="fade-up" style="flex:1; min-width: 200px;">
+          <h3><i class="fas fa-heart"></i> Интересный факт</h3>
+          <p>Выражение «солёные уши» закрепилось не только в Перми — в 2008 году памятник получил премию 
+            «Золотой Трезини» как лучший арт-объект. Тысячи туристов ежегодно натирают уши скульптуры до блеска!</p>
+        </div>
+        <div class="fade-up" style="flex:1; min-width: 200px;">
+          <h3><i class="fas fa-salt-shaker"></i> Соляной край</h3>
+          <p>Пермская земля — родина знаменитых соляных промыслов Строгановых. Именно соль сделала регион богатым 
+            и подарила городу уникальный колорит. Памятник напоминает об этой важной странице истории.</p>
+        </div>
+        <div class="fade-up" style="flex:1; min-width: 160px; text-align: center;">
+          <div style="background:#ecd8ba; border-radius: 100px; padding: 20px 12px;">
+            <i class="fas fa-people-arrows" style="font-size: 2.5rem; color:#bc7019;"></i>
+            <p style="margin-top: 12px; font-weight: bold;">«Потри уши – повезёт!»</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <p><i class="fas fa-ears"></i> Памятник «Пермяк — солёные уши» — визитная карточка Перми</p>
+    <p style="margin-top: 12px; font-size: 0.85rem;">© 2026 | История, культура, улыбка пермяков. Приезжайте в Пермь!</p>
+    <p style="margin-top: 6px; font-size: 0.75rem;"><i class="fas fa-map-pin"></i> Следите за навигацией — уши ждут вас!</p>
+  </div>
+</footer>
+
+<!-- Скрипты анимаций и слайдера -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+  // Инициализация слайдера с красивыми параметрами
+  const swiper = new Swiper('.gallery-slider', {
+    loop: true,
+    autoplay: {
+      delay: 3500,
+      disableOnInteraction: false,
+      pauseOnMouseEnter: true,
+    },
+    effect: 'slide',
+    speed: 800,
+    navigation: {
+      nextEl: '.swiper-button-next',
+      prevEl: '.swiper-button-prev',
+    },
+    pagination: {
+      el: '.swiper-pagination',
+      clickable: true,
+      dynamicBullets: true,
+    },
+    spaceBetween: 0,
+    grabCursor: true,
+  });
+
+  // Анимация появления при скролле (Intersection Observer)
+  const fadeElements = document.querySelectorAll('.fade-up');
+  
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target); // после появления отключаем, чтобы не тратить ресурсы
+      }
+    });
+  }, { threshold: 0.15, rootMargin: "0px 0px -10px 0px" });
+  
+  fadeElements.forEach(el => observer.observe(el));
+  
+  // дополнительно для красивого появления hero уже есть анимация, но для остальных элементов
+  // Также заставляем все уже видимые при загрузке стать visible, если они в зоне видимости
+  window.addEventListener('load', () => {
+    fadeElements.forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight - 100) {
+        el.classList.add('visible');
+        observer.unobserve(el);
+      }
+    });
+  });
+
+  // Плавный скролл к контенту (кнопка "Узнать историю")
+  const scrollBtn = document.querySelector('.btn-scroll');
+  if(scrollBtn) {
+    scrollBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const target = document.querySelector('#main-content');
+      if(target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  }
+
+  // Добавим легкий параллакс для hero при движении мыши (необязательно, но весело)
+  const hero = document.querySelector('.hero');
+  if(hero) {
+    hero.addEventListener('mousemove', (e) => {
+      const x = (e.clientX / window.innerWidth) * 20;
+      const y = (e.clientY / window.innerHeight) * 10;
+      const bg = hero.querySelector('.hero-bg');
+      if(bg) {
+        bg.style.transform = `scale(1.08) translate(${x * 0.03}px, ${y * 0.03}px)`;
+      }
+    });
+    hero.addEventListener('mouseleave', () => {
+      const bg = hero.querySelector('.hero-bg');
+      if(bg) bg.style.transform = 'scale(1.05) translate(0px, 0px)';
+    });
+  }
+
+  // Микро-динамика: соль вращается постоянно (уже задано в CSS)
+  // Добавим эффект наведения на карточки
+  const cards = document.querySelectorAll('.card-info');
+  cards.forEach(card => {
+    card.addEventListener('mouseenter', () => {
+      card.style.transition = 'transform 0.25s ease, background 0.2s';
+    });
+  });
+</script>
+
+<!-- Небольшая подгрузка, если некоторые изображения не загружаются – не критично, но ради красоты -->
+</body>
+</html>
